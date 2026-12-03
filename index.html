@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prosērpina | Loja on-line Oficial</title>
+ <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="fundo-escuro-gaveta" class="overlay hidden" aria-hidden="true"></div>
+  <aside id="menu-gaveta" class="drawer" aria-label="Menu Principal">
+    <div class="drawer-header">
+      <span class="brand-mini">PROSĒRPINA</span>
+      <button id="botao-fechar-gaveta" class="btn-icon" aria-label="Fechar Menu">✕ Fechar</button>
+    </div>
+
+    <div class="drawer-content">
+      <div class="drawer-group">
+        <h4>Coleções Sazonais</h4>
+        <ul class="drawer-list">
+          <li>
+            <button class="drawer-link" onclick="filterBySeason('Primavera')">Primavera</button>
+          </li>
+          <li>
+            <button class="drawer-link" onclick="filterBySeason('Verão')">Verão</button>
+          </li>
+          <li>
+            <button class="drawer-link" onclick="filterBySeason('Outono')">Outono</button>
+          </li>
+          <li>
+            <button class="drawer-link" onclick="filterBySeason('Inverno')">Inverno</button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="drawer-group">
+        <h4>Explorar Catálogo</h4>
+        <ul class="drawer-list">
+          <li><button class="drawer-link" onclick="navigateTo('catalogo'); resetFilters();">Todas as Peças</button></li>
+          <li><button class="drawer-link" onclick="navigateTo('inicio')">Vitrine Sazonal</button></li>
+        </ul>
+      </div>
+
+      <div class="drawer-group">
+        <h4>A Maison</h4>
+        <ul class="drawer-list">
+          <li><button class="drawer-link" onclick="navigateTo('sobre')">Sobre & Contato</button></li>
+          <li><button class="drawer-link" onclick="navigateTo('conta')">Área do Cliente</button></li>
+          <li><button class="drawer-link" onclick="navigateTo('sacola')">Sacola de Compras</button></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <header class="main-header">
+    <div class="header-col header-left">
+      <button id="botao-abrir-gaveta" class="btn-icon" aria-label="Abrir Menu">
+        ☰ <span>Menu / Coleções</span>
+      </button>
+      <div class="quick-search-wrapper">
+        <input type="text" id="campo-busca-rapida" placeholder="Busca rápida..." aria-label="Busca rápida" />
+      </div>
+    </div>
+
+    <div class="header-col header-center">
+      <a href="#" class="logo" onclick="navigateTo('inicio'); return false;">PROSĒRPINA</a>
+    </div>
+
+    <div class="header-col header-right">
+      <button class="btn-text" onclick="navigateTo('conta')" id="rotulo-conta-cabecalho">Conta</button>
+      <button class="btn-text" onclick="navigateTo('sacola')">
+        Sacola (<span id="contador-sacola">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+
+    <section id="tela-inicio" class="view active">
+      <div class="hero-editorial">
+        <div class="hero-text">
+          <span class="eyebrow">Coleções Sazonais • Arquitetura & Couro</span>
+          <h1>Uma Silhueta para Cada Estação</h1>
+          <p>Explore as quatro estações da Maison Prosērpina, cada uma representada por uma peça exclusiva da coleção.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="navigateTo('catalogo')">Explorar Coleção Completa</button>
+          </div>
+        </div>
+        <div class="img-placeholder hero-placeholder">
+          <img src="p.jpg" alt="Prosērpina" class="foto-espaco" />
+        </div>
+      </div>
+
+      <div class="container section-block">
+        <div class="section-header">
+          <h2>Coleções das Quatro Estações</h2>
+          <p>Selecione uma estação para ver a peça da coleção no catálogo.</p>
+        </div>
+
+        <div class="seasons-grid">
+          <article class="season-card">
+            <div class="img-placeholder ratio-4-3">
+              <img src="primavera.jpg" alt="Coleção Primavera" class="foto-espaco" />
+            </div>
+            <div class="season-info">
+              <h3>Primavera</h3>
+              <p>Tons botânicos, estruturas leves e ferragens escovadas.</p>
+              <div class="season-action">
+                <button class="pill pill-dark" onclick="filterBySeason('Primavera')">Ver coleção</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="season-card">
+            <div class="img-placeholder ratio-4-3">
+              <img src="verao.jpg" alt="Coleção Verão" class="foto-espaco" />
+            </div>
+            <div class="season-info">
+              <h3>Verão</h3>
+              <p>Texturas naturais, tramas artesanais e linhas solares.</p>
+              <div class="season-action">
+                <button class="pill pill-dark" onclick="filterBySeason('Verão')">Ver coleção</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="season-card">
+            <div class="img-placeholder ratio-4-3">
+              <img src="outono.jpg" alt="Coleção Outono" class="foto-espaco" />
+            </div>
+            <div class="season-info">
+              <h3>Outono</h3>
+              <p>Paleta terrosa, camurça aveludada e volumes arquitetônicos.</p>
+              <div class="season-action">
+                <button class="pill pill-dark" onclick="filterBySeason('Outono')">Ver coleção</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="season-card">
+            <div class="img-placeholder ratio-4-3">
+              <img src="inverno.jpg" alt="Coleção Inverno" class="foto-espaco" />
+            </div>
+            <div class="season-info">
+              <h3>Inverno</h3>
+              <p>Couro estruturado de grão pleno, preto profundo e fechos monolíticos.</p>
+              <div class="season-action">
+                <button class="pill pill-dark" onclick="filterBySeason('Inverno')">Ver coleção</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="container section-block">
+        <div class="section-header">
+          <h2>Lançamentos da Temporada</h2>
+        </div>
+        <div id="grade-destaques-inicio" class="products-grid"></div>
+      </div>
+    </section>
+
+    <section id="tela-catalogo" class="view">
+      <div class="container section-block">
+        <div class="section-header">
+          <h2>Catálogo Prosērpina • PEA</h2>
+          <p id="rotulo-contagem-catalogo">Exibindo todas as peças</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label for="filtro-palavra-chave">Palavra-chave</label>
+            <input type="text" id="filtro-palavra-chave" placeholder="Nome ou código..." />
+          </div>
+
+          <div class="filter-group">
+            <label for="filtro-estacoes">Estação</label>
+            <select id="filtro-estacoes">
+              <option value="">Todas</option>
+              <option value="Primavera">Primavera</option>
+              <option value="Verão">Verão</option>
+              <option value="Outono">Outono</option>
+              <option value="Inverno">Inverno</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filtro-cor">Cor</label>
+            <select id="filtro-cor">
+              <option value="">Todas</option>
+              <option value="Marfim">Marfim</option>
+              <option value="Verde Oliva">Verde Oliva</option>
+              <option value="Bordô">Bordô</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filtro-material">Material</label>
+            <select id="filtro-material">
+              <option value="">Todos</option>
+              <option value="Couro Box">Couro Box</option>
+              <option value="Couro Granulado">Couro Granulado</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filtro-preco">Preço Máximo</label>
+            <select id="filtro-preco">
+              <option value="">Sem limite</option>
+              <option value="4500">Até R$ 4.500</option>
+              <option value="6500">Até R$ 6.500</option>
+              <option value="9000">Até R$ 9.000</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filtro-avaliacao">Avaliação Mínima</label>
+            <select id="filtro-avaliacao">
+              <option value="0">Todas</option>
+              <option value="4.5">4.5 ★ ou mais</option>
+              <option value="4.0">4.0 ★ ou mais</option>
+            </select>
+          </div>
+
+          <div class="filter-actions">
+            <button class="btn-secondary" onclick="resetFilters()">Limpar Filtros</button>
+          </div>
+        </div>
+
+        <div id="grade-catalogo" class="products-grid"></div>
+      </div>
+    </section>
+
+    <section id="tela-produto" class="view">
+      <div class="container section-block">
+        <button class="btn-text back-btn" onclick="navigateTo('catalogo')">← Voltar ao Catálogo</button>
+
+        <div class="product-detail-layout">
+          <div class="product-gallery">
+            <div class="gallery-thumbs" id="miniaturas-produto">
+            </div>
+            <div class="img-placeholder product-main-stage" id="imagem-principal-produto">
+              <img src="Bagatelle Flora Matin.jpg" alt="Ângulo Frontal" id="foto-angulo-produto" class="foto-espaco" />
+            </div>
+          </div>
+
+          <div class="product-specs-panel">
+            <span class="eyebrow" id="detalhe-estacao">Primavera</span>
+            <h1 id="detalhe-nome">Bagatelle Flora Matin</h1>
+            <div class="detail-rating-summary" id="detalhe-resumo-avaliacao">★ 4.9 (12 avaliações)</div>
+            <p class="detail-price" id="detalhe-preco">R$ 6.800,00</p>
+            <p class="detail-desc" id="detalhe-descricao">Descrição editorial da peça.</p>
+
+            <div class="spec-block">
+              <label>Cor Selecionada: <strong id="detalhe-cor-selecionada">Preto Ônix</strong></label>
+              <div class="color-swatches" id="detalhe-cores"></div>
+            </div>
+
+            <div class="tech-specs">
+              <h4>Especificações Técnicas</h4>
+              <ul>
+                <li><strong>Dimensões:</strong> <span id="detalhe-dimensoes">24 cm x 16 cm x 8 cm</span></li>
+                <li><strong>Material:</strong> <span id="detalhe-material">Couro Box</span></li>
+                <li><strong>Código de Autenticidade:</strong> <span id="detalhe-codigo-autenticidade">PEA-2026-8841</span></li>
+              </ul>
+            </div>
+
+            <button class="btn-primary full-width" id="botao-adicionar-sacola">Adicionar à Sacola</button>
+          </div>
+        </div>
+
+        <div class="reviews-section">
+          <h3>Avaliações de Compradores Verificados</h3>
+          <div id="lista-avaliacoes-produto" class="reviews-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tela-sobre" class="view">
+      <div class="container section-block narrow">
+        <div class="section-header">
+          <span class="eyebrow">A Maison</span>
+          <h2>Prosērpina • PEA</h2>
+          <p>A Prosērpina é uma marca que se destaca pela sua expertise em couro artístico, apresentando peças exclusivas com numeração individual e acabamento artesanal, projetadas para resistir ao teste do tempo. O nome "Prosērpina" é uma homenagem à deusa romana da agricultura e do renascimento, simbolizando o ciclo das estações. Por sua vez, a sigla "PEA" remete à palavra "ervilha" em inglês, representando a semente e o ciclo de germinação e crescimento, refletindo assim o ciclo das estações, assim como “Prosērpina”.</p>
+        </div>
+
+        <div class="img-placeholder ratio-16-9 mb-2">
+          <img src="p.jpg" alt="Prosērpina" class="foto-espaco" />
+        </div>
+
+        <div class="card-box">
+          <h3>Canal de Atendimento & Concierge</h3>
+          <p class="muted-text">Envie sua mensagem diretamente à nossa equipe de atendimento.</p>
+          <form id="formulario-contato-sobre" novalidate>
+            <div class="form-group">
+              <label for="sobre-nome">Nome Completo *</label>
+              <input type="text" id="sobre-nome" required placeholder="Seu nome" />
+            </div>
+            <div class="form-group">
+              <label for="sobre-email">E-mail de Contato *</label>
+              <input type="email" id="sobre-email" required placeholder="voce@exemplo.com" />
+            </div>
+            <div class="form-group">
+              <label for="sobre-mensagem">Mensagem *</label>
+              <textarea id="sobre-mensagem" rows="4" required placeholder="Como podemos auxiliar?"></textarea>
+            </div>
+            <div id="retorno-contato-sobre" class="form-feedback"></div>
+            <button type="submit" class="btn-primary">Enviar Mensagem</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="tela-sacola" class="view">
+      <div class="container section-block">
+        <div class="section-header">
+          <h2>Sacola de Compras & Entrega</h2>
+        </div>
+
+        <div class="checkout-layout">
+          <div class="bag-items-panel">
+            <div id="itens-sacola-container"></div>
+
+            <div class="coupon-box">
+              <label for="campo-cupom">Cupom Promocional (Teste: <code>PEA10</code>)</label>
+              <div class="inline-input-group">
+                <input type="text" id="campo-cupom" placeholder="Código do cupom" />
+                <button class="btn-secondary" onclick="applyCoupon()">Aplicar</button>
+              </div>
+              <small id="retorno-cupom" class="muted-text"></small>
+            </div>
+
+            <div class="bag-totals">
+              <div class="total-row"><span>Subtotal</span><span id="sacola-subtotal">R$ 0,00</span></div>
+              <div class="total-row"><span>Desconto</span><span id="sacola-desconto">- R$ 0,00</span></div>
+              <div class="total-row grand-total"><span>Total</span><span id="sacola-total">R$ 0,00</span></div>
+            </div>
+          </div>
+
+          <div class="checkout-form-panel card-box">
+            <h3>Dados de Contato & Entrega</h3>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="entrega-email">E-mail (ou preencha telefone)</label>
+                <input type="email" id="entrega-email" placeholder="cliente@exemplo.com" />
+              </div>
+              <div class="form-group">
+                <label for="entrega-telefone">Telefone (ou preencha e-mail)</label>
+                <input type="tel" id="entrega-telefone" placeholder="(11) 99999-9999" />
+              </div>
+            </div>
+
+            <div id="aviso-endereco-salvo" class="saved-address-box hidden">
+              <p><strong>Endereço cadastrado na conta preenchido automaticamente.</strong></p>
+              <button type="button" class="btn-secondary btn-sm" id="botao-editar-endereco" onclick="enableAddressEditing()">Alterar endereço de entrega</button>
+            </div>
+
+            <div id="bloco-campos-endereco">
+              <div class="form-group">
+                <label for="entrega-cep">CEP (Opcional — preenche automaticamente se informado)</label>
+                <div class="inline-input-group">
+                  <input type="text" id="entrega-cep" maxlength="9" placeholder="00000-000" />
+                  <button type="button" class="btn-secondary" onclick="lookupViaCEP()">Buscar CEP</button>
+                </div>
+                <small id="status-cep" class="muted-text"></small>
+              </div>
+
+              <div id="cascata-regiao-manual">
+                <div class="form-group">
+                  <label for="entrega-pais">País *</label>
+                  <select id="entrega-pais">
+                    <option value="">Selecione o País...</option>
+                    <option value="Brasil">Brasil</option>
+                    <option value="Portugal">Portugal</option>
+                    <option value="França">França</option>
+                  </select>
+                </div>
+
+                <div class="form-group hidden" id="grupo-estado">
+                  <label for="entrega-estado">Estado / Região *</label>
+                  <select id="entrega-estado"></select>
+                </div>
+
+                <div class="form-group hidden" id="grupo-cidade">
+                  <label for="entrega-cidade">Cidade *</label>
+                  <select id="entrega-cidade"></select>
+                </div>
+              </div>
+
+              <div id="exibicao-regiao-viacep" class="hidden">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="entrega-uf-automatico">Estado (UF)</label>
+                    <input type="text" id="entrega-uf-automatico" readonly />
+                  </div>
+                  <div class="form-group">
+                    <label for="entrega-cidade-automatico">Cidade</label>
+                    <input type="text" id="entrega-cidade-automatico" readonly />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="entrega-rua-numero">Rua e Número *</label>
+                <input type="text" id="entrega-rua-numero" placeholder="Ex: Rua Oscar Freire, 1200" />
+              </div>
+
+              <div class="form-group">
+                <label for="entrega-complemento">Complemento / Bairro (Opcional)</label>
+                <input type="text" id="entrega-complemento" placeholder="Apto, bloco ou bairro" />
+              </div>
+            </div>
+
+            <div id="aviso-atualizar-endereco" class="prompt-alert hidden">
+              <p>Você alterou o endereço de entrega. Deseja atualizar o endereço cadastrado na sua conta?</p>
+              <div class="prompt-buttons">
+                <button type="button" class="btn-primary btn-sm" onclick="handleAddressUpdateChoice('yes')">Sim</button>
+                <button type="button" class="btn-secondary btn-sm" onclick="handleAddressUpdateChoice('no')">Não</button>
+                <button type="button" class="btn-text btn-sm" onclick="handleAddressUpdateChoice('never')">Não pergunte novamente</button>
+              </div>
+            </div>
+
+            <div id="retorno-finalizacao" class="form-feedback"></div>
+            <button type="button" class="btn-primary full-width" onclick="finalizePurchase()">Finalizar Compra</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tela-conta" class="view">
+      <div class="container section-block">
+
+        <div id="bloco-autenticacao" class="narrow">
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="aba-entrar" onclick="switchAuthMode('login')">Entrar</button>
+            <button class="auth-tab" id="aba-cadastrar" onclick="switchAuthMode('register')">Cadastrar</button>
+          </div>
+
+          <div id="caixa-entrar" class="card-box">
+            <h3>Acessar Área do Cliente</h3>
+            <form id="formulario-entrar" novalidate>
+              <div class="form-group">
+                <label for="entrar-identificador">E-mail ou Telefone *</label>
+                <input type="text" id="entrar-identificador" placeholder="Digite seu e-mail ou telefone cadastrado" required />
+              </div>
+              <div class="form-group">
+                <label for="entrar-senha">Senha *</label>
+                <input type="password" id="entrar-senha" placeholder="Sua senha" required />
+              </div>
+              <div class="forgot-link-row">
+                <button type="button" class="btn-link" onclick="switchAuthMode('forgot')">Não lembro da minha senha</button>
+              </div>
+              <div id="retorno-entrar" class="form-feedback"></div>
+              <button type="submit" class="btn-primary full-width">Entrar</button>
+            </form>
+            <p class="demo-hint">Conta demo pré-cadastrada: <code>cliente@proserpina.com</code> | Senha: <code>123456</code></p>
+          </div>
+
+          <div id="caixa-esqueci-senha" class="card-box hidden">
+            <h3>Recuperação de Senha</h3>
+
+            <div id="esqueci-passo-1">
+              <p class="muted-text">Informe seu e-mail ou telefone para receber o código de verificação.</p>
+              <div class="form-group">
+                <label for="esqueci-identificador">E-mail ou Telefone *</label>
+                <input type="text" id="esqueci-identificador" placeholder="E-mail ou telefone" />
+              </div>
+              <button type="button" class="btn-primary full-width" onclick="sendRecoveryCode()">Enviar Código</button>
+            </div>
+
+            <div id="esqueci-passo-2" class="hidden">
+              <p class="muted-text">Insira o código enviado (Código simulado para teste: <strong id="dica-codigo-simulado">4829</strong>).</p>
+              <div class="form-group">
+                <label for="campo-codigo-verificacao">Código Recebido *</label>
+                <input type="text" id="campo-codigo-verificacao" placeholder="Ex: 4829" />
+              </div>
+              <button type="button" class="btn-primary full-width" onclick="verifyRecoveryCode()">Verificar Código</button>
+              <button type="button" id="botao-reenviar-codigo" class="btn-secondary full-width hidden mt-1" onclick="sendRecoveryCode(true)">Enviar código novamente</button>
+            </div>
+
+            <div id="esqueci-passo-3" class="hidden">
+              <p class="muted-text">Código validado. Crie sua nova senha abaixo.</p>
+              <div class="form-group">
+                <label for="nova-senha">Nova Senha *</label>
+                <input type="password" id="nova-senha" placeholder="Nova senha" />
+              </div>
+              <div class="form-group">
+                <label for="confirmar-nova-senha">Reescreva a Nova Senha *</label>
+                <input type="password" id="confirmar-nova-senha" placeholder="Confirme a nova senha" />
+              </div>
+              <button type="button" class="btn-primary full-width" onclick="confirmNewPassword()">Confirmar Senha</button>
+            </div>
+
+            <div id="retorno-esqueci-senha" class="form-feedback"></div>
+            <button type="button" class="btn-text mt-1" onclick="switchAuthMode('login')">← Voltar para o Login</button>
+          </div>
+
+          <div id="caixa-cadastrar" class="card-box hidden">
+            <h3>Criar Nova Conta</h3>
+            <form id="formulario-cadastrar" novalidate>
+              <div class="form-group">
+                <label for="cadastro-nome">Nome Completo *</label>
+                <input type="text" id="cadastro-nome" placeholder="Seu nome" required />
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="cadastro-email">E-mail (obrigatório se sem telefone)</label>
+                  <input type="email" id="cadastro-email" placeholder="voce@exemplo.com" />
+                </div>
+                <div class="form-group">
+                  <label for="cadastro-telefone">Telefone (obrigatório se sem e-mail)</label>
+                  <input type="tel" id="cadastro-telefone" placeholder="(11) 99999-9999" />
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="cadastro-senha">Criar Senha *</label>
+                  <input type="password" id="cadastro-senha" placeholder="Mínimo 4 caracteres" required />
+                </div>
+                <div class="form-group">
+                  <label for="cadastro-confirmar-senha">Confirmar Senha *</label>
+                  <input type="password" id="cadastro-confirmar-senha" placeholder="Repita a senha" required />
+                </div>
+              </div>
+
+              <details class="optional-address-details">
+                <summary>+ Cadastrar endereço fixo para compras (Opcional)</summary>
+                <div class="details-body">
+                  <div class="form-group">
+                    <label for="cadastro-cep">CEP (Opcional)</label>
+                    <input type="text" id="cadastro-cep" placeholder="00000-000" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cadastro-pais">País</label>
+                    <select id="cadastro-pais">
+                      <option value="Brasil">Brasil</option>
+                      <option value="Portugal">Portugal</option>
+                      <option value="França">França</option>
+                    </select>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="cadastro-estado">Estado</label>
+                      <input type="text" id="cadastro-estado" placeholder="Ex: SP" />
+                    </div>
+                    <div class="form-group">
+                      <label for="cadastro-cidade">Cidade</label>
+                      <input type="text" id="cadastro-cidade" placeholder="Ex: São Paulo" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="cadastro-rua">Rua e Número</label>
+                    <input type="text" id="cadastro-rua" placeholder="Ex: Rua Haddock Lobo, 500" />
+                  </div>
+                </div>
+              </details>
+
+              <div id="retorno-cadastro" class="form-feedback"></div>
+              <button type="submit" class="btn-primary full-width">Cadastrar Conta</button>
+            </form>
+          </div>
+        </div>
+
+        <div id="painel-cliente" class="hidden">
+          <div class="account-header-bar">
+            <div>
+              <span class="eyebrow">Área do Cliente</span>
+              <h2 id="titulo-boas-vindas">Olá, Cliente</h2>
+              <p id="resumo-contato-usuario" class="muted-text"></p>
+            </div>
+            <button class="btn-secondary" onclick="logoutUser()">Sair da Conta</button>
+          </div>
+
+          <div class="orders-section">
+            <h3>Acompanhamento de Pedidos</h3>
+            <p class="muted-text">Apenas peças com status <strong>Entregue ✓</strong> liberam a avaliação com estrelas (incluindo meia estrela).</p>
+
+            <div id="lista-pedidos-ativos" class="orders-grid"></div>
+
+            <div class="history-toggle-wrapper">
+              <button id="botao-alternar-historico" class="btn-secondary" onclick="togglePurchaseHistory()">
+                Deseja ver o histórico de compras?
+              </button>
+            </div>
+
+            <div id="container-historico-completo" class="hidden">
+              <h4>Histórico Completo de Compras (Em Transporte & Entregues)</h4>
+              <div id="lista-todos-pedidos" class="orders-grid"></div>
+            </div>
+          </div>
+
+          <div class="card-box mt-3">
+            <h3>Contato Direto com a Marca</h3>
+            <p class="muted-text">Precisa de suporte sobre um pedido, certificado de autenticidade ou manutenção do couro?</p>
+            <form id="formulario-contato-conta" novalidate>
+              <div class="form-group">
+                <label for="conta-contato-assunto">Assunto *</label>
+                <input type="text" id="conta-contato-assunto" placeholder="Ex: Dúvida sobre entrega ou cuidados com a peça" required />
+              </div>
+              <div class="form-group">
+                <label for="conta-contato-mensagem">Mensagem *</label>
+                <textarea id="conta-contato-mensagem" rows="3" placeholder="Escreva sua solicitação..." required></textarea>
+              </div>
+              <div id="retorno-contato-conta" class="form-feedback"></div>
+              <button type="submit" class="btn-primary">Enviar Solicitação à Maison</button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="main-footer">
+    <div class="container footer-inner">
+      <span>© Prosērpina.Todos os direitos reservados</span>
+      <span>Marroquinaria Autoral</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
