@@ -1,3 +1,95 @@
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.products-grid > *,
+.seasons-grid > *,
+.product-card-body,
+.product-card-footer {
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .section-block {
+    padding: 28px 0;
+  }
+
+  .main-header {
+    padding: 10px 12px;
+    gap: 8px;
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .header-left {
+    gap: 6px;
+  }
+
+  #botao-abrir-gaveta span {
+    font-size: 0.78rem;
+  }
+
+  .logo {
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+  }
+
+  .header-right {
+    gap: 10px;
+    font-size: 0.82rem;
+  }
+
+  .header-right .btn-text {
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .hero-editorial {
+    padding: 24px 14px 12px;
+    gap: 20px;
+  }
+
+  .hero-text h1 {
+    font-size: 2.1rem;
+  }
+
+  .hero-placeholder {
+    min-height: 220px;
+  }
+
+  .seasons-grid,
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .product-card-body {
+    padding: 12px;
+  }
+
+  .product-card h3 {
+    font-size: 1.05rem;
+    line-height: 1.25;
+  }
+
+  .product-card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .product-card-footer .btn-secondary {
+    width: 100%;
+    text-align: center;
+    padding: 6px 8px;
+    font-size: 0.72rem;
+  }
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
