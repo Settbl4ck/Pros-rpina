@@ -1,6 +1,3 @@
-/* ==========================================================================
-   DADOS INICIAIS DO CATÁLOGO PROSĒRPINA • PEA (1 PEÇA POR ESTAÇÃO)
-========================================================================== */
 const PRODUCTS = [
   {
     id: 'pea-pri-01',
@@ -87,9 +84,6 @@ const REGION_DATA = {
   }
 };
 
-/* ==========================================================================
-   ESTADO DA APLICAÇÃO
-========================================================================== */
 let currentProduct = PRODUCTS[0];
 let selectedProductColor = currentProduct.color;
 let bag = [{ productId: 'pea-inv-01', color: 'Verde Oliva', qty: 1 }];
@@ -144,9 +138,6 @@ let orders = [
   }
 ];
 
-/* ==========================================================================
-   NAVEGAÇÃO ENTRE TELAS & MENU GAVETA
-========================================================================== */
 function navigateTo(viewId) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   const target = document.getElementById(`tela-${viewId}`);
@@ -165,11 +156,13 @@ const drawerOverlay = document.getElementById('fundo-escuro-gaveta');
 function openDrawer() {
   drawerMenu.classList.add('open');
   drawerOverlay.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
 }
 
 function closeDrawer() {
   drawerMenu.classList.remove('open');
   drawerOverlay.classList.add('hidden');
+  document.body.style.overflow = '';
 }
 
 document.getElementById('botao-abrir-gaveta').addEventListener('click', openDrawer);
@@ -180,9 +173,6 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeDrawer();
 });
 
-/* ==========================================================================
-   HOME & CATÁLOGO
-========================================================================== */
 function formatBRL(val) {
   return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
@@ -273,9 +263,6 @@ document.getElementById('campo-busca-rapida').addEventListener('input', (e) => {
     document.getElementById(id).addEventListener('change', applyCatalogFilters);
   });
 
-/* ==========================================================================
-   TELA 3: PRODUTO & AVALIAÇÕES
-========================================================================== */
 function openProductDetail(productId) {
   const found = PRODUCTS.find(p => p.id === productId);
   if (!found) return;
@@ -352,9 +339,6 @@ function updateBagBadge() {
   document.getElementById('contador-sacola').textContent = totalQty;
 }
 
-/* ==========================================================================
-   TELA 4: SOBRE & CONTATO VALIDADO
-========================================================================== */
 document.getElementById('formulario-contato-sobre').addEventListener('submit', (e) => {
   e.preventDefault();
   const name = document.getElementById('sobre-nome').value.trim();
@@ -373,9 +357,6 @@ document.getElementById('formulario-contato-sobre').addEventListener('submit', (
   e.target.reset();
 });
 
-/* ==========================================================================
-   TELA 5: SACOLA INTERATIVA, VIACEP OPCIONAL & CASCATA PAÍS/ESTADO/CIDADE
-========================================================================== */
 function renderBagView() {
   const container = document.getElementById('itens-sacola-container');
   if (bag.length === 0) {
@@ -699,9 +680,6 @@ function completeOrderCreation() {
   }, 1200);
 }
 
-/* ==========================================================================
-   TELA 6: ÁREA DO CLIENTE
-========================================================================== */
 function switchAuthMode(mode) {
   document.getElementById('caixa-entrar').classList.toggle('hidden', mode !== 'login');
   document.getElementById('caixa-cadastrar').classList.toggle('hidden', mode !== 'register');
@@ -967,9 +945,6 @@ document.getElementById('formulario-contato-conta').addEventListener('submit', (
   e.target.reset();
 });
 
-/* ==========================================================================
-   INICIALIZAÇÃO
-========================================================================== */
 renderHomeFeatured();
 applyCatalogFilters();
 updateBagBadge();
